@@ -1,5 +1,4 @@
 // Shows one business card.
-import 'card_screen.dart';
 import 'package:flutter/material.dart';
 import 'biz_card.dart';
 import 'form_screen.dart';
@@ -20,7 +19,13 @@ class CardScreen extends StatelessWidget {
             tooltip: 'ערוך',
             onPressed: () {
               // TODO 8: open FormScreen in edit mode for this card,
-              //         INSTEAD of this screen (not on top of it)
+             //         INSTEAD of this screen (not on top of it)
+              Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+              builder: (context) => FormScreen(editing: card),
+               ),
+                );
             },
           ),
         ],
