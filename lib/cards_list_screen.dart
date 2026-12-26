@@ -37,11 +37,14 @@ class _CardsListScreenState extends State<CardsListScreen> {
     );
     if (yes != true) return;
     try {
-      // TODO 12: delete the document of this card from CardsDb.cards,
-      //          wait for Firestore, then: if (!mounted) return;
-      //          and the message 'נמחק'
-    } on FirebaseException catch (e) {
-      if (!mounted) return;
+  // TODO 12: delete the document of this card from CardsDb.cards,
+  //          wait for Firestore, then: if (!mounted) return;
+  //          and the message 'נמחק'
+  await CardsDb.cards.doc(card.id).delete();
+  if (!mounted) return;
+  _showMessage('נמחק');
+} on FirebaseException catch (e) {
+        if (!mounted) return;
       _showMessage('Firestore: ${e.code}');
     }
   }
@@ -111,7 +114,8 @@ class _CardsListScreenState extends State<CardsListScreen> {
 
                               },
                               onLongPress: () {
-                                // TODO 11: ask to delete this card
+                            // TODO 11: ask to delete this card
+                              _askDelete(card);
                               },
                             ),
                         ],
